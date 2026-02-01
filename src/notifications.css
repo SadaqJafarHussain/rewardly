@@ -1,0 +1,591 @@
+/* ==========================================
+   Modern Notification System
+   ========================================== */
+
+/* Bell Container */
+.notification-bell-container {
+  position: relative;
+  z-index: 1000;
+}
+
+/* Beautiful Bell Button */
+.notification-bell {
+  background: linear-gradient(145deg, #2a2a4a, #1a1a2e);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  font-size: 24px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.notification-bell:hover {
+  transform: translateY(-3px) scale(1.05);
+  border-color: rgba(255, 215, 0, 0.5);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 215, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.notification-bell:active {
+  transform: translateY(-1px) scale(1.02);
+}
+
+/* Unread State - Glowing Effect */
+.notification-bell.has-unread {
+  border-color: var(--gold);
+  animation: bellGlow 2s ease-in-out infinite;
+}
+
+@keyframes bellGlow {
+  0%,
+  100% {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), 0 0 15px rgba(255, 215, 0, 0.2);
+  }
+  50% {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 30px rgba(255, 215, 0, 0.4);
+  }
+}
+
+/* Notification Badge */
+.notification-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: linear-gradient(135deg, #ff4757, #ff3344);
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  font-family: inherit;
+  box-shadow: 0 3px 10px rgba(255, 71, 87, 0.5), 0 0 0 3px var(--bg-dark);
+  animation: badgePop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes badgePop {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ==========================================
+   Beautiful Dropdown - Bubble Style
+   ========================================== */
+
+.notification-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  left: auto;
+  width: 360px;
+  max-height: 480px;
+  background: linear-gradient(180deg, #1e1e3a, #141428);
+  border: 1px solid rgba(255, 215, 0, 0.15);
+  border-radius: 20px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.03), 0 0 40px rgba(255, 215, 0, 0.05);
+  z-index: 9999;
+  overflow: hidden;
+  animation: dropdownAppear 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  backdrop-filter: blur(20px);
+}
+
+/* Bubble arrow pointing to icon */
+.notification-dropdown::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: 16px;
+  left: auto;
+  width: 16px;
+  height: 16px;
+  background: linear-gradient(135deg, #1e1e3a, #1e1e3a);
+  border-left: 1px solid rgba(255, 215, 0, 0.15);
+  border-top: 1px solid rgba(255, 215, 0, 0.15);
+  transform: rotate(45deg);
+  z-index: 1;
+}
+
+@keyframes dropdownAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Dropdown Header */
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.08), transparent);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.notification-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffd700, #ffaa00, #ff8c00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+}
+
+.mark-all-read {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 215, 0, 0.15),
+    rgba(255, 215, 0, 0.05)
+  );
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.mark-all-read:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 215, 0, 0.25),
+    rgba(255, 215, 0, 0.1)
+  );
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+}
+
+/* Push Permission Prompt */
+.push-permission-prompt {
+  padding: 16px 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.15),
+    rgba(124, 58, 237, 0.05)
+  );
+  border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.push-permission-prompt p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.push-permission-prompt button {
+  background: linear-gradient(135deg, var(--gold), #ffaa00);
+  color: #000;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+.push-permission-prompt button:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+}
+
+/* ==========================================
+   Notification List
+   ========================================== */
+
+.notification-list {
+  max-height: 350px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  /* Prevent page scroll when scrolling inside list */
+  touch-action: pan-y;
+  isolation: isolate;
+}
+
+.notification-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.notification-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.notification-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 215, 0, 0.3);
+  border-radius: 10px;
+}
+
+.notification-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 215, 0, 0.5);
+}
+
+/* Empty State */
+.no-notifications {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.no-notifications span {
+  font-size: 56px;
+  display: block;
+  margin-bottom: 20px;
+  opacity: 0.4;
+}
+
+.no-notifications p {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+/* ==========================================
+   Notification Items
+   ========================================== */
+
+.notification-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 18px;
+  margin-bottom: 8px;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(42, 42, 74, 0.5),
+    rgba(26, 26, 46, 0.5)
+  );
+  border: 1px solid transparent;
+}
+
+.notification-item:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(52, 52, 94, 0.7),
+    rgba(36, 36, 66, 0.7)
+  );
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateX(-8px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.notification-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Unread Item */
+.notification-item.unread {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 215, 0, 0.1),
+    rgba(255, 215, 0, 0.02)
+  );
+  border-color: rgba(255, 215, 0, 0.2);
+}
+
+.notification-item.unread:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 215, 0, 0.15),
+    rgba(255, 215, 0, 0.05)
+  );
+  border-color: rgba(255, 215, 0, 0.3);
+}
+
+/* Icon Container */
+.notification-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(145deg, #2a2a4a, #1a1a2e);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Content */
+.notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-title {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.notification-body {
+  margin: 0 0 10px 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.notification-time {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Unread Dot */
+.unread-dot {
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(135deg, var(--gold), #ffaa00);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4px;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.5), 0 0 20px rgba(255, 215, 0, 0.3);
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(0.9);
+  }
+}
+
+/* ==========================================
+   Push Toast (Foreground)
+   ========================================== */
+
+.push-toast-container {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.push-toast {
+  background: linear-gradient(145deg, #2a2a4a, #1a1a2e);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  border-radius: 18px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.1);
+  animation: toastSlide 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: auto;
+  backdrop-filter: blur(20px);
+}
+
+@keyframes toastSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.push-toast-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.push-toast-content {
+  flex: 1;
+}
+
+.push-toast-content strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.push-toast-content p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.push-toast-close {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: var(--text-muted);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 10px;
+  line-height: 1;
+  transition: all 0.2s;
+}
+
+.push-toast-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--text-primary);
+}
+
+/* ==========================================
+   Responsive
+   ========================================== */
+
+/* Overlay for closing */
+.notification-overlay {
+  display: none;
+}
+
+/* Close button */
+.notification-close {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: var(--text-muted);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.notification-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--text-primary);
+}
+
+.notification-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 768px) {
+  .notification-overlay {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 9998;
+  }
+
+  .notification-dropdown {
+    position: fixed;
+    top: 80px;
+    left: 12px;
+    right: 12px;
+    bottom: auto;
+    width: auto;
+    max-height: calc(100vh - 180px);
+    border-radius: 20px;
+    z-index: 10000;
+  }
+
+  .notification-dropdown::before {
+    display: none;
+  }
+
+  .notification-list {
+    max-height: calc(100vh - 280px);
+    min-height: 200px;
+    overflow-y: scroll !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+  }
+
+  .notification-item {
+    padding: 14px 16px;
+  }
+
+  .notification-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+  }
+
+  .notification-header {
+    padding: 16px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: linear-gradient(
+      135deg,
+      rgba(30, 30, 58, 1),
+      rgba(20, 20, 40, 1)
+    );
+  }
+
+  .notification-header h3 {
+    font-size: 16px;
+  }
+
+  .mark-all-read {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+
+  .notification-close {
+    display: flex;
+  }
+}

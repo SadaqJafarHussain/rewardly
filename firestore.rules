@@ -1,0 +1,102 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper function to check if user is admin
+    function isAdmin() {
+      return request.auth != null &&
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper function to check if user owns the document
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    // Users collection
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow write: if isOwner(userId);
+      allow update: if isAdmin();
+
+      match /completedTasks/{taskId} {
+        allow read, write: if isOwner(userId);
+      }
+      match /activities/{activityId} {
+        allow read, write: if isOwner(userId);
+      }
+      match /notifications/{notificationId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // Tasks - anyone can read, only admins can write
+    match /tasks/{taskId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // Withdrawals - users can create/read their own, admins can read/update all
+    match /withdrawals/{withdrawalId} {
+      allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid;
+      allow read: if isAuthenticated() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+
+    // Pending completions - users can create their own, admins can manage
+    match /pendingCompletions/{completionId} {
+      allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid;
+      allow read: if isAuthenticated() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+
+    // Task sessions - users can manage their own sessions
+    match /taskSessions/{sessionId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // Screenshot hashes - only backend should write (via Cloud Functions)
+    match /screenshotHashes/{hashId} {
+      allow read: if isAuthenticated();
+      allow write: if false; // Only Cloud Functions can write
+    }
+
+    // Suspicious activity logs - only admins can read
+    match /suspiciousActivity/{activityId} {
+      allow read: if isAdmin();
+      allow write: if false; // Only Cloud Functions can write
+    }
+
+    // Rate limits - backend only
+    match /rateLimits/{limitId} {
+      allow read, write: if false; // Only Cloud Functions
+    }
+
+    // AI verification logs - admins only
+    match /aiVerificationLogs/{logId} {
+      allow read: if isAdmin();
+      allow write: if false; // Only Cloud Functions
+    }
+
+    // Settings - anyone can read, only admins can write
+    match /settings/{settingId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // Verification codes - backend only
+    match /verificationCodes/{codeId} {
+      allow read, write: if false; // Only Cloud Functions
+    }
+
+    // Tokens - users can read/write their own tokens
+    match /tokens/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+  }
+}
